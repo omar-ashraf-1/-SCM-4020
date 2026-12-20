@@ -4,7 +4,8 @@ metadata:
   name: service-a
   namespace: scm-4020
 spec:
-  selector: { app: service-a }
+  selector:
+    app: service-a
   ports:
     - name: http
       port: 8080
