@@ -1,14 +1,14 @@
-using ServiceB.Services;
+using ServiceB;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
+var port = int.TryParse(Environment.GetEnvironmentVariable("GRPC_PORT"), out var configuredPort) ? configuredPort : 5292;
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(port, listenOptions => listenOptions.Protocols = HttpProtocols.Http2);
+});
 builder.Services.AddGrpc();
-
 var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-app.MapGrpcService<GreeterService>();
-app.MapGet("/", () => "Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");
-
+app.MapGrpcService<CapacityGrpcService>();
+app.MapGet("/", () => "Service B - Inventory/Capacity is running.");
 app.Run();

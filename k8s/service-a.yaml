@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-a
+  namespace: scm-4020
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: service-a }
+  template:
+    metadata:
+      labels: { app: service-a }
+    spec:
+      containers:
+        - name: service-a
+          image: scm-4020-service-a:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_URLS
+              value: http://+:8080
+            - name: Grpc__ServiceBAddress
+              value: http://service-b.scm-4020.svc.cluster.local:5292
+            - name: Jwt__Issuer
+              value: SCM-4020
+            - name: Jwt__Audience
+              value: SCM-4020-Clients
+            - name: JWT_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: scm-4020-secrets
+                  key: jwt-signing-key

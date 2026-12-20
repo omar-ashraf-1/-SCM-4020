@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <GetAvailability xmlns="http://tempuri.org/">
+      <request xmlns:a="http://schemas.datacontract.org/2004/07/ServiceA.Soap">
+        <a:ResourceId>UNKNOWN-RESOURCE</a:ResourceId>
+      </request>
+    </GetAvailability>
+  </soap:Body>
+</soap:Envelope>

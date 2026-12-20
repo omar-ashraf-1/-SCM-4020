@@ -1,6 +1,23 @@
-@ServiceA_HostAddress = http://localhost:5066
+@baseUrl = http://localhost:5066
+@token = REPLACE_WITH_JWT
 
-GET {{ServiceA_HostAddress}}/weatherforecast/
-Accept: application/json
+### Issue local demo token
+POST {{baseUrl}}/auth/token
+Content-Type: application/json
 
-###
+{"username":"student","password":"SCM4020-local-only"}
+
+### Create enrolment
+POST {{baseUrl}}/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"teamId":"TEAM-1","courseId":"CS101","resourceId":"4020-R1","seats":3}
+
+### Check availability
+GET {{baseUrl}}/api/resources/4020-R1/availability
+Authorization: Bearer {{token}}
+
+### List transactions
+GET {{baseUrl}}/api/transactions
+Authorization: Bearer {{token}}

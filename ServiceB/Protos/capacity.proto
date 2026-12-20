@@ -1,0 +1,37 @@
+
+syntax = "proto3";
+
+option csharp_namespace = "ServiceB";
+
+package capacity;
+
+service CapacityService {
+  rpc GetAvailability (AvailabilityRequest) returns (AvailabilityResponse);
+  rpc ReserveSeats (SeatRequest) returns (SeatResponse);
+  rpc ReleaseSeats (SeatRequest) returns (SeatResponse);
+  rpc ResetCapacity (ResetRequest) returns (ResetResponse);
+}
+
+message AvailabilityRequest {
+  string resourceId = 1;
+}
+
+message AvailabilityResponse {
+  string resourceId = 1;
+  int32 totalCapacity = 2;
+  int32 availableSeats = 3;
+}
+
+message SeatRequest {
+  string resourceId = 1;
+  int32 seats = 2;
+}
+
+message SeatResponse {
+  bool success = 1;
+  string message = 2;
+  int32 availableSeats = 3;
+}
+
+message ResetRequest { bool confirm = 1; }
+message ResetResponse { bool success = 1; string message = 2; }

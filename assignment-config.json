@@ -1,0 +1,16 @@
+{
+  "assignmentNumber": 4020,
+  "studentIdLastDigit": 9,
+  "project": "Training: Enrolment / Seat capacity",
+  "namespace": "scm-4020",
+  "services": { "serviceA": "Enrolment/Transactions", "serviceB": "Seat capacity" },
+  "resources": [
+    { "id": "4020-R1", "initialCapacity": 4040 },
+    { "id": "4020-R2", "initialCapacity": 4045 },
+    { "id": "4020-R3", "initialCapacity": 4050 }
+  ],
+  "businessRules": {
+    "oneActiveEnrolmentPerTeamPerCourse": true,
+    "maximumSeatsPerEnrolment": 5
+  }
+}
