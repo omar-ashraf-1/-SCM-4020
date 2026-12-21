@@ -61,7 +61,12 @@ var app = builder.Build();
 var metadata = app.Services.GetRequiredService<ServiceMetadataBehavior>();
 metadata.HttpGetEnabled = true;
 metadata.HttpsGetEnabled = false;
-if (app.Environment.IsDevelopment()) app.MapOpenApi();
+app.MapOpenApi();
+
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "SCM-4020 API v1");
+});
 app.UseWebSockets();
 app.UseAuthentication();
 app.UseAuthorization();
